@@ -1,0 +1,225 @@
+/* Currency Converter Styles */
+body {
+    background: linear-gradient(90deg, black 10%, red 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.converter-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    margin-top: 50px;
+    max-width: 600px;
+    width: 100%;
+}
+
+.converter-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.converter-header h1 {
+    color: #333;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.converter-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.currency-select {
+    position: relative;
+}
+
+.currency-select select {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.currency-select select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    background-color: white;
+}
+
+.amount-input input {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.amount-input input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    background-color: white;
+}
+
+.convert-btn {
+    background: linear-gradient(90deg, black 10%, red 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.convert-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.convert-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.result-display {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 30px;
+    text-align: center;
+    border: 2px dashed #dee2e6;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-display.has-result {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-color: #28a745;
+    border-style: solid;
+}
+
+.result-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.exchange-rate {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 8px;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.swap-btn {
+    background: #fff;
+    border: 2px solid #667eea;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    color: #667eea;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+    display: block;
+    position: relative;
+    top: -10px;
+}
+
+.swap-btn:hover {
+    /* background: #667eea; */
+    background: linear-gradient(300deg, black 10%, red 100%);
+    color: white;
+    transform: rotate(180deg);
+}
+
+.label-text {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    text-align: center;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive Styles */
+@media (max-width: 991.98px) {
+    .converter-container {
+        padding: 30px 15px;
+        margin-top: 30px;
+        max-width: 95vw;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .converter-header h1 {
+        font-size: 2rem;
+    }
+    .converter-container {
+        padding: 20px 5px;
+        margin-top: 20px;
+    }
+    .result-display {
+        padding: 15px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .converter-header h1 {
+        font-size: 1.3rem;
+    }
+    .converter-header p {
+        font-size: 0.95rem;
+    }
+    .converter-container {
+        padding: 10px 2px;
+        margin-top: 10px;  
+        border-radius: 10px;
+    }
+    .result-display {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+    .convert-btn {
+        padding: 10px 10px;
+        font-size: 1rem;
+    }
+    .currency-select select, .amount-input input {
+        padding: 10px 10px;
+        font-size: 0.95rem;
+    }
+}
